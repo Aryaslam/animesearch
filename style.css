@@ -35,9 +35,9 @@ body {
     max-width: 600px;
     margin: 0 auto;
     box-shadow:
-        0 6px 0 0 #B04332,
-        0 1px 3px 0 rgba(0, 0, 0, 0.1),
-        0 8px 16px -4px rgba(0, 0, 0, 0.15);
+    0 6px 0 0 #B04332,
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 8px 16px -4px rgba(0, 0, 0, 0.15);
 }
 
 .search-bar input {
@@ -104,10 +104,80 @@ body {
 }
 
 /* --- GRID STYLES --- */
+/* Layout Grid Pencarian (3 kolom di desktop) */
 .results-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
+}
+
+/* Wrapper Khusus Hasil Relevan - Mengambil 3 Kolom Penuh */
+.featured-wrapper {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* Badge Label */
+.relevant-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #46ACC0;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+}
+
+/* Styling Card Featured Lebar Lengkap di Desktop */
+.card-featured {
+    width: 100%;
+    display: flex;
+    flex-direction: row; /* Menyamping di desktop */
+    align-items: stretch;
+    overflow: hidden; /* Sembunyikan bagian gambar yang keluar frame */
+}
+
+/* Container Gambar dengan Tinggi / Lebar Tetap */
+.card-featured .card-image {
+    width: 280px;
+    height: 320px; /* Atur tinggi frame agar ada ruang untuk panning */
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Gambar Dibuat Lebih Tinggi dari Frame agar Bisa Bergerak */
+.card-featured .card-image img {
+    width: 100%;
+    height: 140%; /* Lebih tinggi 40% agar bagian atas & bawah tidak bolong saat digeser */
+    object-fit: cover;
+    object-position: top center;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* Menerapkan animasi pergerakan secara halus */
+    animation: panImage 12s ease-in-out infinite alternate;
+}
+
+@keyframes panImage {
+    0% {
+        transform: translateY(0%);
+    }
+    100% {
+        transform: translateY(-28%); /* Geser ke atas perlahan */
+    }
+}
+
+.card-featured .card-content {
+    flex: 1;
+    padding: 24px;
 }
 
 /* --- CARD GENERAL STYLES --- */
@@ -236,14 +306,16 @@ body {
     }
 
     .results-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+        grid-template-columns: 1fr;
     }
 
-    .results-grid .card, .results-grid .card.card-wide {
+    .card-featured {
+        flex-direction: column;
+    }
+
+    .card-featured .card-image {
         width: 100%;
-        height: 75vh;
+        height: 260px;
     }
 
     .card-image {
